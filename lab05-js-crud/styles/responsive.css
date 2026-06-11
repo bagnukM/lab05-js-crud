@@ -1,0 +1,70 @@
+/* =========================================================
+   responsive.css — адаптивність (media queries)
+   Підключається ПІСЛЯ style.css, щоб перевизначати базові правила
+   ========================================================= */
+
+/* Планшет і смартфон: ширина 768px і менше */
+@media (max-width: 768px) {
+
+  /* Шапка: логотип і меню одне під одним */
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Меню перебудовується у вертикальний список */
+  .nav-list {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Медіакартки стають одна під одною */
+  .two-column {
+    flex-direction: column;
+  }
+
+  /* Зменшуємо заголовок і внутрішні відступи карток */
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.25rem; }
+
+  .card { padding: 16px; }
+
+  .container {
+    width: min(1100px, calc(100% - 20px));
+  }
+
+  /* Кнопки форми на всю ширину одна під одною */
+  .form-actions {
+    flex-direction: column;
+  }
+
+  button { width: 100%; }
+}
+
+/* Дуже вузькі екрани: горизонтальна прокрутка таблиці, щоб не ламала ширину */
+@media (max-width: 480px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ---- Мобільне меню (ПР3) ---- */
+@media (max-width: 768px) {
+  /* Показуємо бургер-кнопку */
+  .menu-toggle { display: inline-block; }
+
+  /* Меню за замовчуванням приховане, відкривається класом .open (через JS) */
+  #navList {
+    display: none;
+    width: 100%;
+  }
+  #navList.open {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

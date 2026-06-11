@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Форма створення та редагування запису з відправленням на REST API.">
+  <title>Форма запису — Мій перший HTML-сайт</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/form.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">HTML-сайт</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-list" id="navList">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="about.html">Про мене</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">🌙 Тема</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <p><a href="catalog.html">&larr; До каталогу</a></p>
+      <h1 id="formTitle">Додати запис</h1>
+    </section>
+
+    <section class="section card form-card">
+      <div class="state state-error" id="formError" hidden></div>
+
+      <form id="itemForm" novalidate>
+        <p class="form-group">
+          <label for="title">Назва (обов’язково):</label>
+          <input id="title" name="title" type="text" required minlength="3" maxlength="60" placeholder="Назва запису">
+          <small class="error-msg" data-error-for="title"></small>
+        </p>
+
+        <p class="form-group">
+          <label for="category">Категорія:</label>
+          <select id="category" name="category">
+            <option value="frontend">Frontend</option>
+            <option value="design">Design</option>
+            <option value="tools">Інструменти</option>
+          </select>
+        </p>
+
+        <p class="form-group">
+          <label for="status">Статус:</label>
+          <select id="status" name="status">
+            <option value="published">Опубліковано</option>
+            <option value="draft">Чернетка</option>
+          </select>
+        </p>
+
+        <p class="form-group">
+          <label for="price">Ціна, грн (0 і більше):</label>
+          <input id="price" name="price" type="number" min="0" step="50" placeholder="0">
+          <small class="error-msg" data-error-for="price"></small>
+        </p>
+
+        <p class="form-group">
+          <label for="description">Опис (обов’язково):</label>
+          <textarea id="description" name="description" rows="4" maxlength="300" placeholder="Короткий опис запису..."></textarea>
+          <small class="error-msg" data-error-for="description"></small>
+        </p>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn">Зберегти</button>
+          <a class="btn-secondary btn-link" href="catalog.html">Скасувати</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Багнюк Мирослав, група 232/1</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Повернутися вгору" hidden>↑</button>
+</body>
+</html>

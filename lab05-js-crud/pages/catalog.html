@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог записів, що завантажується з REST API: перегляд, пошук, фільтр, сортування, редагування та видалення.">
+  <title>Каталог (CRUD) — Мій перший HTML-сайт</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/catalog.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">HTML-сайт</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-list" id="navList">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="about.html">Про мене</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">🌙 Тема</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="catalog-head">
+        <h1>Каталог записів</h1>
+        <a class="btn-link" href="item-form.html">+ Додати запис</a>
+      </div>
+      <p>Дані завантажуються з REST API (json-server) через <code>fetch()</code>.
+        Доступні пошук, фільтр, сортування, пагінація, а також створення,
+        редагування та видалення записів (CRUD).</p>
+
+      <!-- Повідомлення про успіх операції -->
+      <div class="toast" id="toast" hidden></div>
+
+      <div class="catalog-controls">
+        <input id="searchInput" type="search" placeholder="Пошук за назвою…" aria-label="Пошук">
+        <select id="categoryFilter" aria-label="Категорія">
+          <option value="all">Усі категорії</option>
+          <option value="frontend">Frontend</option>
+          <option value="design">Design</option>
+          <option value="tools">Інструменти</option>
+        </select>
+        <select id="sortSelect" aria-label="Сортування">
+          <option value="default">Без сортування</option>
+          <option value="title-asc">Назва (А→Я)</option>
+          <option value="title-desc">Назва (Я→А)</option>
+          <option value="price-asc">Ціна ↑</option>
+          <option value="price-desc">Ціна ↓</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="state" id="loadingState">⏳ Завантаження даних…</div>
+      <div class="state state-error" id="errorState" hidden></div>
+      <div class="state" id="emptyState" hidden>За вашим запитом записів не знайдено.</div>
+
+      <div class="cards-grid" id="catalog" data-catalog></div>
+
+      <!-- Пагінація -->
+      <div class="pagination" id="pagination" hidden>
+        <button id="prevPage">← Назад</button>
+        <span id="pageInfo">Сторінка 1</span>
+        <button id="nextPage">Далі →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Багнюк Мирослав, група 232/1</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Повернутися вгору" hidden>↑</button>
+
+  <!-- Завдання 8: кастомне модальне підтвердження видалення -->
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-box">
+      <h2>Видалити запис?</h2>
+      <p id="confirmText">Цю дію не можна скасувати.</p>
+      <div class="form-actions">
+        <button id="confirmDelete">Видалити</button>
+        <button id="cancelDelete" class="btn-secondary" data-close>Скасувати</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

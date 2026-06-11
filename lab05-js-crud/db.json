@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Landing Page для курсів",
+      "category": "frontend",
+      "status": "published",
+      "price": 1800,
+      "description": "Односторінковий сайт з адаптивною версткою та формою заявки."
+    },
+    {
+      "id": 2,
+      "title": "Адмін-панель каталогу",
+      "category": "frontend",
+      "status": "published",
+      "price": 3200,
+      "description": "CRUD-інтерфейс для керування записами через REST API."
+    },
+    {
+      "id": 3,
+      "title": "Дизайн-система у Figma",
+      "category": "design",
+      "status": "draft",
+      "price": 2500,
+      "description": "Компоненти, токени кольорів і типографіка для продукту."
+    },
+    {
+      "id": 4,
+      "title": "Промо-банери для соцмереж",
+      "category": "design",
+      "status": "published",
+      "price": 900,
+      "description": "Набір статичних банерів у єдиному візуальному стилі."
+    },
+    {
+      "id": 5,
+      "title": "Налаштування Git-репозиторію",
+      "category": "tools",
+      "status": "published",
+      "price": 600,
+      "description": "Базова конфігурація, гілки, CI та правила командної роботи."
+    },
+    {
+      "id": 6,
+      "title": "Інтерактивна форма зворотного зв’язку",
+      "category": "frontend",
+      "status": "draft",
+      "price": 1200,
+      "description": "Валідація на клієнті, збереження чернетки та відправлення даних."
+    },
+    {
+      "id": 7,
+      "title": "Прототип мобільного застосунку",
+      "category": "design",
+      "status": "published",
+      "price": 2800,
+      "description": "Клікабельний прототип основних екранів та сценаріїв."
+    },
+    {
+      "id": 8,
+      "title": "Скрипт деплою на хостинг",
+      "category": "tools",
+      "status": "draft",
+      "price": 750,
+      "description": "Автоматизація збірки та публікації статичного сайту."
+    },
+    {
+      "id": 9,
+      "title": "Каталог товарів із пошуком",
+      "category": "frontend",
+      "status": "published",
+      "price": 2100,
+      "description": "Динамічний список з фільтрами, сортуванням та пагінацією."
+    },
+    {
+      "id": 10,
+      "title": "Іконковий набір для сайту",
+      "category": "design",
+      "status": "published",
+      "price": 500,
+      "description": "Векторні іконки у кількох розмірах та форматах."
+    }
+  ]
+}

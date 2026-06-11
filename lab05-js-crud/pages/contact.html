@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Сторінка контактів із формою зворотного зв’язку, JS-валідацією та збереженням чернетки.">
+  <title>Контакти — Мій перший HTML-сайт</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/responsive.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">HTML-сайт</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-list" id="navList">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="about.html">Про мене</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">🌙 Тема</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h1>Контакти</h1>
+      <p>Заповніть форму нижче. Дані перевіряються через JavaScript, чернетка
+        автоматично зберігається, а після надсилання показується підтвердження.</p>
+    </section>
+
+    <section class="section card form-card">
+      <form id="contactForm" action="submit.html" method="get" novalidate>
+        <h2>Зв’яжіться зі мною</h2>
+
+        <p class="form-group">
+          <label for="name">Ім’я (обов’язково):</label>
+          <input id="name" name="name" type="text" required minlength="2" maxlength="30" placeholder="Ваше ім’я">
+          <small class="error-msg" data-error-for="name"></small>
+        </p>
+
+        <p class="form-group">
+          <label for="email">Email (обов’язково):</label>
+          <input id="email" name="email" type="email" required placeholder="example@mail.com">
+          <small class="error-msg" data-error-for="email"></small>
+        </p>
+
+        <p class="form-group">
+          <label for="phone">Телефон (необов’язково):</label>
+          <input id="phone" name="phone" type="tel" pattern="[+0-9 ()-]{7,18}" placeholder="+380 ...">
+        </p>
+
+        <p class="form-group">
+          <label for="topic">Тема звернення:</label>
+          <select id="topic" name="topic">
+            <option value="study">Навчання</option>
+            <option value="work">Співпраця</option>
+            <option value="other">Інше</option>
+          </select>
+        </p>
+
+        <fieldset>
+          <legend>Зручний спосіб зв’язку</legend>
+          <label class="inline"><input type="radio" name="contactWay" value="email" checked> Email</label>
+          <label class="inline"><input type="radio" name="contactWay" value="phone"> Телефон</label>
+        </fieldset>
+
+        <p class="form-group">
+          <label for="message">Повідомлення:</label>
+          <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Ваше повідомлення..."></textarea>
+          <small class="char-counter" id="charCounter">0 / 500 символів</small>
+          <small class="error-msg" data-error-for="message"></small>
+        </p>
+
+        <p class="form-group">
+          <label class="inline">
+            <input type="checkbox" name="agree" required>
+            Погоджуюсь з правилами обробки даних (обов’язково)
+          </label>
+          <small class="error-msg" data-error-for="agree"></small>
+        </p>
+
+        <div class="form-actions">
+          <button type="submit">Надіслати</button>
+          <button type="button" id="clearDraft" class="btn-secondary">Очистити чернетку</button>
+        </div>
+      </form>
+
+      <!-- Завдання 10: блок-підтвердження після надсилання -->
+      <div class="form-result" id="formResult" hidden>
+        <h3>Дякуємо! Дані прийнято:</h3>
+        <ul id="resultList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Багнюк Мирослав, група 232/1</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Повернутися вгору" hidden>↑</button>
+</body>
+</html>

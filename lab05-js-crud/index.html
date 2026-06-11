@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальний мінісайт з основ HTML: структура документа, контент, таблиці, форми та медіа.">
+  <title>Мій перший HTML-сайт</title>
+  <link rel="stylesheet" href="./styles/style.css">
+  <link rel="stylesheet" href="./styles/responsive.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">HTML-сайт</span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      <nav>
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="pages/about.html">Про мене</a></li>
+          <li><a href="pages/contact.html">Контакти</a></li>
+          <li><a href="pages/catalog.html">Каталог</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Перемкнути тему">🌙 Тема</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h1>Мій перший HTML-сайт</h1>
+      <p>Привіт! Це навчальний проєкт у межах практичної роботи з дисципліни
+        <strong>«Створення Web-сайтів (Front-end)»</strong>. Тут показано базові
+        можливості мови розмітки <em>HTML5</em>, оформлені через CSS та оживлені JavaScript.</p>
+
+      <h2>Що тут є</h2>
+      <p>Сторінка побудована на семантичних елементах
+        <strong>header</strong>, <strong>nav</strong>, <strong>main</strong> та
+        <strong>footer</strong>. Це робить структуру зрозумілою як для людини,
+        так і для пошукових систем та програм зчитування екрана.</p>
+      <p>Нижче наведено приклади контенту: списки, зображення з підписом і
+        таблицю з даними. Окремі сторінки присвячено <em>формі зворотного
+        зв’язку</em> та <em>вбудованим медіа</em>.</p>
+    </section>
+
+    <section class="section card">
+      <h2>Мої навчальні цілі</h2>
+      <p>У цьому семестрі я хочу опанувати верстку та основи фронтенду. Кілька
+        орієнтирів наведено у списках.</p>
+      <ul>
+        <li>Розуміти семантичну структуру HTML-документа.</li>
+        <li>Впевнено працювати з формами та валідацією.</li>
+        <li>Вбудовувати зображення, відео та аудіо.</li>
+      </ul>
+      <ol>
+        <li>Вивчити базові теги та атрибути.</li>
+        <li>Навчитися верстати за макетом.</li>
+        <li>Перейти до CSS та адаптивності.</li>
+      </ol>
+    </section>
+
+    <!-- Завдання 7: фільтрація карток за категорією -->
+    <section class="section">
+      <h2>Напрямки навчання</h2>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn is-active" data-filter="all">Усі</button>
+        <button class="filter-btn" data-filter="study">Навчання</button>
+        <button class="filter-btn" data-filter="projects">Проєкти</button>
+        <button class="filter-btn" data-filter="media">Медіа</button>
+      </div>
+      <div class="cards-grid">
+        <article class="service-card card" data-category="study">
+          <h3>HTML та семантика</h3>
+          <p>Структура документа, теги контенту, доступність.</p>
+        </article>
+        <article class="service-card card" data-category="study">
+          <h3>CSS-оформлення</h3>
+          <p>Палітра, типографіка, Flexbox, адаптивність.</p>
+        </article>
+        <article class="service-card card" data-category="projects">
+          <h3>Навчальний проєкт</h3>
+          <p>Мінісайт із трьох сторінок зі спільним дизайном.</p>
+        </article>
+        <article class="service-card card" data-category="media">
+          <h3>Робота з медіа</h3>
+          <p>Вбудовування відео та аудіо з резервними джерелами.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Завдання 6: акордеон (FAQ) -->
+    <section class="section card">
+      <h2>Часті запитання (FAQ)</h2>
+      <div class="accordion" id="accordion">
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">Що це за сайт?</button>
+          <div class="accordion-panel" hidden>
+            <p>Це навчальний мінісайт, створений під час практичних робіт із фронтенду.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">Які технології використано?</button>
+          <div class="accordion-panel" hidden>
+            <p>HTML5 для структури, CSS для оформлення та JavaScript для інтерактивності.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" aria-expanded="false">Чи працює сайт на телефоні?</button>
+          <div class="accordion-panel" hidden>
+            <p>Так, інтерфейс адаптовано під мобільні екрани за допомогою media queries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Фотографія</h2>
+      <figure>
+        <!-- Завдання 8: клік відкриває зображення у модальному вікні -->
+        <img class="zoomable" src="assets/img/profile.svg" alt="Заглушка фотографії профілю" width="320" height="240">
+        <figcaption>Рис. 1. Натисніть на зображення, щоб збільшити.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <h2>Розклад навчання</h2>
+      <table>
+        <caption>Орієнтовний розклад на тиждень</caption>
+        <thead>
+          <tr><th>День</th><th>Дисципліна</th><th>Час</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Понеділок</td><td>Створення Web-сайтів (Front-end)</td><td>10:00–11:30</td></tr>
+          <tr><td>Середа</td><td>Бази даних</td><td>12:00–13:30</td></tr>
+          <tr><td>П’ятниця</td><td>Алгоритми та структури даних</td><td>09:00–10:30</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Інтерактив (демо)</h2>
+      <p>Натисніть кнопку — її текст зміниться на одну секунду.</p>
+      <button id="demoBtn" type="button">Натисни мене</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Багнюк Мирослав, група 232/1</p>
+    </div>
+  </footer>
+
+  <!-- Завдання 5: кнопка «вгору» -->
+  <button class="back-to-top" id="backToTop" aria-label="Повернутися вгору" hidden>↑</button>
+
+  <!-- Завдання 8: модальне вікно для зображення -->
+  <div class="modal" id="imageModal" hidden>
+    <div class="modal-overlay" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Закрити">✕</button>
+      <img id="modalImg" src="" alt="Збільшене зображення">
+    </div>
+  </div>
+</body>
+</html>

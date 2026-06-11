@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" role="img" aria-label="Заглушка зображення профілю">
+  <rect width="320" height="240" fill="#1f6feb"/>
+  <circle cx="160" cy="95" r="46" fill="#ffffff"/>
+  <path d="M88 200c0-40 32-64 72-64s72 24 72 64z" fill="#ffffff"/>
+  <text x="160" y="228" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle">Моє фото (заглушка)</text>
+</svg>
